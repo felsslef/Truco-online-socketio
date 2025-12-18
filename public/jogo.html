@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de Truco</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="placar-box">
+            <span>NÓS: <span id="placar-nos" class="score">0</span></span>
+            <span>ELES: <span id="placar-eles" class="score">0</span></span>
+        </div>
+        <div id="status-jogo" style="color: white; font-weight: bold;">Aguardando oponentes...</div>
+        <div class="info-user">
+            👤 <span id="nick-jogador"></span>
+        </div>
+    </div>
+
+    <div class="game-area">
+        <div id="mesa-jogo">
+            <div id="area-vira"></div> 
+
+            <div id="centro-mesa">
+                <div id="cartas-jogadas"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-area">
+        <div id="valor-mao" style="color: #f1c40f; font-weight: bold; margin-bottom: 5px;">Valendo: 1</div>
+        
+        <div id="mao-jogador">
+            </div>
+
+        <button id="btn-truco" onclick="pedirTruco()" disabled>TRUCO</button>
+    </div>
+
+    <div id="modal-truco" class="modal">
+        <div class="modal-content">
+            <h2 id="titulo-modal">TRUCO!</h2>
+            <p>O que deseja fazer?</p>
+            <button class="btn-aceitar" onclick="responderTruco('aceitar')">ACEITAR</button>
+            <button class="btn-correr" onclick="responderTruco('correr')">CORRER</button>
+            <button class="btn-aumentar" id="btn-aumentar" onclick="responderTruco('aumentar')">PEDIR SEIS</button>
+        </div>
+    </div>
+
+    <button id="btn-chat-toggle" onclick="toggleChat()">
+        💬 <span id="chat-notificacao" class="notificacao" style="display:none;"></span>
+    </button>
+
+    <div id="chat-container" class="chat-hidden">
+        <div class="chat-header">
+            <span>Bate-papo</span>
+            <button onclick="toggleChat()" style="background:none;border:none;color:white;cursor:pointer;">✖</button>
+        </div>
+        
+        <div id="chat-mensagens">
+            <div class="msg sistema">Bom jogo!</div>
+        </div>
+
+        <form id="chat-form" onsubmit="enviarMensagemChat(event)">
+            <input type="text" id="chat-input" placeholder="Digite algo..." autocomplete="off" maxlength="50">
+            <button type="submit">➤</button>
+        </form>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
